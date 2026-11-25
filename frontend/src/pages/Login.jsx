@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import api from "../api/axios";
 
 export default function Login() {
@@ -16,8 +16,10 @@ export default function Login() {
       localStorage.setItem("role", data.role);
       localStorage.setItem("name", data.name);
       navigate(data.role === "comptable" ? "/finances" : "/general");
-    } catch {
-      setError("Identifiants incorrects");
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Serveur injoignable (API arrêtée ?)",
+      );
     }
   };
 
@@ -41,6 +43,13 @@ export default function Login() {
         <button type="submit">Se connecter</button>
         {error && <p style={{ color: "red" }}>{error}</p>}
       </form>
+      <p>
+        Pas encore de compte ?{" "}
+        <Link to="/register">Créer mon établissement</Link>
+        <p>
+          Parent ou élève ? <Link to="/join">Rejoindre mon établissement</Link>
+        </p>
+      </p>
     </div>
   );
 }

@@ -7,5 +7,6 @@ module.exports = mongoose.model('Student', new mongoose.Schema({
   parentId: id('User'),   // compte du parent
   firstName: String, lastName: String,
   enrollmentYear: Number,
-  tuitionFee: Number
+  tuitionFee: Number,
+  matricule: String
 }));
