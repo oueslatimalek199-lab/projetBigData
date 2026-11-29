@@ -11,7 +11,7 @@ const STAFF = [
 
 const LINKS = {
   admin: [["/gestion", "Gestion"], ...STAFF],
-  directeur: [["/general", "Général"], ...STAFF],
+  directeur: STAFF,
   comptable: [["/finances", "Finances"]],
   enseignant: [["/notes", "Saisie des notes"]],
   parent: [["/suivi", "Suivi de mon enfant"]],
