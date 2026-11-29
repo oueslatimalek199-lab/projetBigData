@@ -13,6 +13,9 @@ import {
 } from "recharts";
 import api from "../api/axios";
 import Card from "../components/Card";
+const colored = (color) => (p) => (
+  <rect x={p.x} y={p.y} width={p.width} height={p.height} fill={color} />
+);
 
 export default function General() {
   const [d, setD] = useState(null);
@@ -43,8 +46,18 @@ export default function General() {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar dataKey="count" name="Élèves" fill="#1976d2" />
-          <Bar dataKey="capacity" name="Capacité" fill="#bdbdbd" />
+          <Bar
+            dataKey="count"
+            name="Élèves"
+            fill="#1976d2"
+            shape={colored("#1976d2")}
+          />
+          <Bar
+            dataKey="capacity"
+            name="Capacité"
+            fill="#bdbdbd"
+            shape={colored("#bdbdbd")}
+          />
         </BarChart>
       </ResponsiveContainer>
 
