@@ -28,13 +28,20 @@ export default function Login() {
       <h2>Connexion</h2>
       <form onSubmit={handleSubmit}>
         <input
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="username"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           style={{ display: "block", width: "100%", marginBottom: 8 }}
         />
         <input
+          id="password"
+          name="password"
           type="password"
+          autoComplete="current-password"
           placeholder="Mot de passe"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
