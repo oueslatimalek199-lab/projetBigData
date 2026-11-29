@@ -46,18 +46,8 @@ export default function General() {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar
-            dataKey="count"
-            name="Élèves"
-            fill="#1976d2"
-            shape={colored("#1976d2")}
-          />
-          <Bar
-            dataKey="capacity"
-            name="Capacité"
-            fill="#bdbdbd"
-            shape={colored("#bdbdbd")}
-          />
+          <Bar dataKey="count" name="Élèves" fill="#1976d2" />
+          <Bar dataKey="capacity" name="Capacité" fill="#bdbdbd" />
         </BarChart>
       </ResponsiveContainer>
 
@@ -70,7 +60,7 @@ export default function General() {
                 color: c.status === "surchargée" ? "#d32f2f" : "#ef6c00",
               }}
             >
-              Classe {c.name} : {c.status} ({c.count}/{c.capacity}, {c.fill} %)
+              Classe {c.name} : {c.status} ({c.count}/{c.capacity}, {c.rate} %)
             </li>
           ))}
         </ul>

@@ -80,9 +80,9 @@ router.get('/general', auth, allow('admin', 'directeur'), async (req, res) => {
   const countMap = Object.fromEntries(perClass.map((c) => [String(c._id), c.count]));
   const rows = classes.map((c) => {
     const count = countMap[String(c._id)] || 0;
-    const fill = Math.round((count / c.capacity) * 100);
-    return { name: c.name, count, capacity: c.capacity, fill,
-      status: fill > 100 ? 'surchargée' : fill < 60 ? 'sous-remplie' : 'normale' };
+        const rate = Math.round((count / c.capacity) * 100);
+    return { name: c.name, count, capacity: c.capacity, rate,
+      status: rate > 100 ? 'surchargée' : rate < 60 ? 'sous-remplie' : 'normale' };
   });
   res.json({
     totalStudents: rows.reduce((s, r) => s + r.count, 0),
